@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Kids Toy Bank</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/all.min.css">
+
+    <style>
+        body { background-color: #f8f9fa; overflow-x: hidden; }
+        .contact-header {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1532330393533-443990a51d10?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            margin-bottom: -50px;
+        }
+        .contact-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .contact-card:hover { transform: translateY(-5px); }
+        .btn-submit {
+            background-color: #ff4757;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-submit:hover {
+            background-color: #e84118;
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+            transform: scale(1.05);
+        }
+        .map-container {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        footer {
+            background: #2f3542;
+            color: white;
+            padding: 40px 0;
+            margin-top: 80px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contact-header text-center animate__animated animate__fadeIn">
+        <h1 class="display-3 fw-bold">Contact Us</h1>
+        <p class="lead">Kids Toy Bank - Khushiyan Bantnay Ka Zariya</p>
+    </div>
+
+    <div class="container mt-5">
+        <div class="row g-5">
+            <div class="col-lg-6 animate__animated animate__fadeInLeft">
+                <div class="card contact-card p-4 p-md-5">
+                    <h3 class="mb-4 fw-bold">Send us a Message</h3>
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" placeholder="Ali Khan" required>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-control" placeholder="ali@example.com" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" placeholder="+92 300 0000000">
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label">Your Message</label>
+                            <textarea class="form-control" rows="5" placeholder="Write your message here..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-submit w-100 fw-bold">Submit Message</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-6 animate__animated animate__fadeInRight">
+                <div class="h-100">
+                    <h3 class="mb-4 fw-bold">Our Location</h3>
+                    <div class="map-container h-75">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3619.31399252169!2d67.1492!3d24.8732!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDUyJzIzLjUiTiA2N8KwMDgnNTcuMSJF!5e0!3m2!1sen!2spk!4v1625000000000!5m2!1sen!2spk" 
+                            width="100%" height="100%" style="border:0; min-height: 400px;" allowfullscreen="" loading="lazy">
+                        </iframe>
+                    </div>
+                    <div class="mt-4 p-3 bg-white rounded shadow-sm d-flex align-items-center">
+                        <i class="fas fa-map-marker-alt text-danger fa-2x me-3"></i>
+                        <p class="mb-0">Main Office, Kids Toy Bank, Karachi, Pakistan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center animate__animated animate__fadeInUp">
+        <div class="container">
+            <h2 class="fw-bold mb-3">Kids Toy Bank</h2>
+            <p>Bringing smiles to every child with the power of toys.</p>
+            <div class="social-links mt-4">
+                <a href="#" class="text-white mx-3"><i class="fab fa-facebook fa-lg"></i></a>
+                <a href="#" class="text-white mx-3"><i class="fab fa-instagram fa-lg"></i></a>
+                <a href="#" class="text-white mx-3"><i class="fab fa-twitter fa-lg"></i></a>
+            </div>
+            <hr class="my-4 border-secondary">
+            <p class="small text-secondary mb-0">© 2026 Kids Toy Bank. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

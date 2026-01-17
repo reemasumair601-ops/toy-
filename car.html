@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TurboKids | Premium Toy Cars</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #ff4757;
+            --secondary: #2f3542;
+            --accent: #ffa502;
+            --glass: rgba(255, 255, 255, 0.1);
+            --gradient: linear-gradient(135deg, #ff4757, #ff6b81);
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f1f2f6;
+            color: var(--secondary);
+            overflow-x: hidden;
+        }
+
+        header {
+            background: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+        .logo { font-weight: 800; font-size: 24px; color: var(--primary); text-transform: uppercase; }
+
+        .cart-icon { position: relative; cursor: pointer; font-size: 22px; }
+        .cart-count {
+            position: absolute; top: -10px; right: -10px;
+            background: var(--primary); color: white;
+            font-size: 12px; padding: 2px 6px; border-radius: 50%;
+        }
+
+        .hero {
+            text-align: center; padding: 60px 20px;
+            background: var(--gradient); color: white;
+            clip-path: ellipse(150% 100% at 50% 0%);
+        }
+
+        .container {
+            max-width: 1200px; margin: 50px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px; padding: 20px;
+        }
+
+        /* Product Card Styling */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .card img {
+            width: 100%; height: 180px;
+            object-fit: contain;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover img { transform: scale(1.1) rotate(-5deg); }
+
+        .tag {
+            position: absolute; top: 15px; left: 15px;
+            background: var(--accent); color: white;
+            padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;
+        }
+
+        .card h3 { margin: 15px 0 10px; font-size: 18px; }
+        .price { color: var(--primary); font-weight: 800; font-size: 20px; margin-bottom: 20px; }
+
+        .add-to-cart {
+            background: var(--secondary); color: white;
+            border: none; padding: 12px 25px; border-radius: 30px;
+            cursor: pointer; font-weight: 600; width: 100%;
+            transition: 0.3s; display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+
+        .add-to-cart:hover { background: var(--primary); transform: scale(1.05); }
+
+        /* Animation for Cart */
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        .bump { animation: bounce 0.4s ease-out; }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><i class="fas fa-car-side"></i> TurboKids</div>
+    <div class="cart-icon">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-count">0</span>
+    </div>
+</header>
+
+<section class="hero">
+    <h1>Premium Electric Toy Cars</h1>
+    <p>Exclusive collection for your little champions</p>
+</section>
+
+<div class="container" id="product-grid">
+    </div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    const products = [
+        { id: 1, name: "Red Lightning McQueen", price: "$299", img: "https://images.unsplash.com/photo-1594787318286-3d835c1d207f?auto=format&fit=crop&q=80&w=400", tag: "Hot Seller" },
+        { id: 2, name: "Midnight Stealth BMW", price: "$450", img: "https://images.unsplash.com/photo-1532330393533-443990a51d10?auto=format&fit=crop&q=80&w=400", tag: "Premium" },
+        { id: 3, name: "Police Patrol SUV", price: "$320", img: "https://images.unsplash.com/photo-1581235720704-06d3acfcb36f?auto=format&fit=crop&q=80&w=400", tag: "New" },
+        { id: 4, name: "Pink Barbie Cruiser", price: "$280", img: "https://images.unsplash.com/photo-1513553404607-988bf2703777?auto=format&fit=crop&q=80&w=400", tag: "Girl's Choice" },
+        { id: 5, name: "Off-Road Monster 4x4", price: "$550", img: "https://images.unsplash.com/photo-1591461743621-e37456d2568a?auto=format&fit=crop&q=80&w=400", tag: "Heavy Duty" },
+        { id: 6, name: "Golden Safari Jeep", price: "$390", img: "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&q=80&w=400", tag: "Limited" },
+        { id: 7, name: "Classic Retro Beetle", price: "$250", img: "https://images.unsplash.com/photo-1508898578281-774ac4893c0c?auto=format&fit=crop&q=80&w=400", tag: "Vintage" },
+        { id: 8, name: "Electric Blue F1 Racer", price: "$600", img: "https://images.unsplash.com/photo-1545558014-8692077e9b5c?auto=format&fit=crop&q=80&w=400", tag: "Super Fast" }
+    ];
+
+    $(document).ready(function() {
+        let cartCount = 0;
+
+        // Render Products
+        products.forEach(p => {
+            $('#product-grid').append(`
+                <div class="card">
+                    <span class="tag">${p.tag}</span>
+                    <img src="${p.img}" alt="${p.name}">
+                    <h3>${p.name}</h3>
+                    <p class="price">${p.price}</p>
+                    <button class="add-to-cart" data-id="${p.id}">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                </div>
+            `);
+        });
+
+        // Add to Cart Logic with Animation
+        $('.add-to-cart').on('click', function() {
+            cartCount++;
+            $('.cart-count').text(cartCount).addClass('bump');
+            
+            // Animation remove
+            setTimeout(() => {
+                $('.cart-count').removeClass('bump');
+            }, 400);
+
+            // Change button temporarily
+            const $btn = $(this);
+            const originalText = $btn.html();
+            $btn.css('background', '#2ed573').html('<i class="fas fa-check"></i> Added');
+            
+            setTimeout(() => {
+                $btn.css('background', '').html(originalText);
+            }, 1000);
+        });
+    });
+</script>
+
+</body>
+</html>
